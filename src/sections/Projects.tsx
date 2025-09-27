@@ -8,38 +8,83 @@ const projects = [
     title: 'UniPlace',
     stack: ['Next.js', 'MongoDB', 'Auth', 'SaaS'],
     description:
-      'End‑to‑end placement management platform designed like a SaaS with role‑based workflows and scalable architecture.',
+      'End-to-end campus placement management system built as a SaaS platform. Features include role-based dashboards, ERP sync, eligibility filters, resume uploads, company shortlisting, exam/attendance tracking, and result notifications. Designed with a scalable Next.js + MongoDB architecture.',
     image: '/uniplace.png',
-    link: 'https://uniplace.vercel.app/',
-    featured: true,
+    live: 'https://uniplace.vercel.app/',
+    github: 'https://github.com/vansh1505/UniPlace',
     type: 'SaaS',
-  },
-  {
-    title: 'MuseumMate (SIH 2024)',
-    stack: ['AI', 'Chatbot', 'Integrations'],
-    description:
-      'Chatbot for trip planning, ticket booking, and museum exploration with smooth UX and robust API integrations.',
-    image: '/museummate.png',
-    link: 'https://museum-mate-vansh.vercel.app/',
-    type: 'AI',
+    featured: true,
   },
   {
     title: 'Raksha (SIH 2025)',
-    stack: ['AI', 'Blockchain', 'Safety'],
+    stack: ['AI', 'ML', 'Blockchain', 'GeoFencing', 'React Native', 'Safety', 'Ecosystem'],
     description:
-      'Smart Tourist Safety & Incident Response ecosystem focusing on real‑time alerts, reporting, and secure data.',
-    image: '/raksha.png',
-    link: 'https://raksha-nu.vercel.app/',
+      'Smart Tourist Safety & Incident Response ecosystem integrating AI anomaly detection, blockchain-based IDs, and geofencing for real-time safety alerts, SOS escalation, and authority dashboards. Designed for scalability in tourism and disaster management.',
+    image: '/raksha.jpg',
+    live: 'https://youtu.be/F4Ls6Acm3mI',
+    github: 'https://github.com/vansh1505/SIH-2025',
+    type: 'AI',
+    featured: true,
+  },
+  {
+    title: 'Galgotias Tech Conclave 2025',
+    stack: ['Next.js', 'Tailwind', 'Framer Motion', 'Vercel'],
+    description:
+      'Official event website for Galgotias Tech Conclave 2025. Delivered a fast, responsive, and visually engaging platform for schedules, speakers, and event updates, optimized for thousands of student visitors.',
+    image: '/galgotiastechconclave.png',
+    live: 'https://galgotiastechconclave.in',
+    type: 'Website',
+  },
+  {
+    title: 'ICCSAI Website 2025 (WebWars Hackathon — 2nd Place)',
+    stack: ['Hackathon', 'UI/UX', 'React', 'Tailwind CSS'],
+    description:
+      'Built a performant, minimal, and accessible conference website for ICCSAI 2025 during the WebWars hackathon. Achieved 2nd place by delivering a fully functional platform with session schedules, paper submission info, and a clean UI under strict time constraints.',
+    image: '/iccsai.png',
+    live: 'https://renderix.vercel.app/',
+    github: 'https://github.com/vansh1505/WebWars25_Renderix',
+    type: 'Hackathon',
+  },
+  {
+    title: 'Portfolio Website',
+    stack: ['Next.js', 'Tailwind', 'Framer Motion', 'Lenis', 'Vercel'],
+    description:
+      'Personal developer portfolio showcasing projects, experience, and achievements. Built with Next.js and Tailwind CSS, enhanced with Framer Motion animations and Lenis smooth scroll.',
+    image: '/portfolio.png',
+    live: 'https://vansh1505.vercel.app',
+    github: 'https://github.com/vansh1505/portfolio',
+    type: 'Website',
+  },
+  {
+    title: 'GTC Interview Dashboard',
+    stack: ['MongoDB', 'Next.js', 'Google Forms', 'Vercel'],
+    description:
+      'End-to-end recruitment and paperless interview management system for Galgotias Tech Council. Provided interview dashboards for Club Heads and Core Committee, and automated candidate scoring. Successfully adopted by 25+ clubs simultaneously during recruitment of members.',
+    image: '/gtc-interview.jpg',
+    // live: '',
+    // github: '',
+    type: 'Website',
+  },
+  {
+    title: 'MuseumMate (SIH 2024)',
+    stack: ['AI', 'Chatbot', 'APIs', 'UX', 'OpenAI', 'BotPress'],
+    description:
+      'AI-powered museum assistant for Smart India Hackathon 2024. Provided trip planning, ticket booking, and exhibit exploration through conversational AI. Integrated multiple APIs with a focus on seamless UX and scalability for cultural institutions.',
+    image: '/museummate.png',
+    live: 'https://museum-mate-vansh.vercel.app/',
+    github: 'https://github.com/vansh1505/MuseumMate-SIH2024',
     type: 'AI',
   },
   {
-    title: 'ICCSAI Website',
-    stack: ['Hackathon', 'React'],
-    description: 'Conference website built during WebWars hackathon — performant, minimal, and accessible.',
-    image: '/iccsai.png',
-    link: 'https://renderix.vercel.app/',
+    title: 'NovaTAG',
+    stack: ['React', 'APIs', 'Space Data', 'Visualization'],
+    description:
+      'Interactive web platform to explore exoplanets and space discoveries. Provided engaging visualizations, real-time space data integration, and community features for students passionate about astronomy and space science.',
+    image: '/nasa.png',
+    live: 'https://nova-tag-5onx.vercel.app/',
+    github: 'https://github.com/vansh1505/Nasa-Spaceapp-2024',
     type: 'Hackathon',
-  },
+  }
 ];
 
 export const Projects: React.FC = () => {
@@ -52,7 +97,10 @@ export const Projects: React.FC = () => {
   return (
     <section id="projects" className="scroll-mt-24">
       <div className="mx-auto max-w-6xl">
-        <h2 className="text-2xl font-semibold">Projects</h2>
+        <div className="flex items-center gap-2">
+          <h2 className="text-2xl font-semibold">Projects</h2>
+          <span className="h-px flex-1 bg-gradient-to-r from-white/20 to-transparent" />
+        </div>
         <p className="mt-2 text-white/70">A selection of shipped work with scalable architecture and clean UX.</p>
 
         {/* Filters */}
@@ -61,11 +109,10 @@ export const Projects: React.FC = () => {
             <button
               key={f}
               onClick={() => setFilter(f)}
-              className={`rounded-full border px-3 py-1 transition ${
-                filter === f
-                  ? 'border-primary/40 bg-white/10 text-white'
-                  : 'border-white/10 bg-white/5 text-white/70 hover:text-white'
-              }`}
+              className={`rounded-full border px-3 py-1 transition ${filter === f
+                ? 'border-primary/40 bg-white/10 text-white'
+                : 'border-white/10 bg-white/5 text-white/70 hover:text-white'
+                }`}
             >
               {f}
             </button>
@@ -93,6 +140,29 @@ export const Projects: React.FC = () => {
                 key decisions, and measurable outcomes. Ask me about auth strategy, API patterns,
                 and deployment on Vercel/Render.
               </p>
+              {/* Action buttons */}
+              <div className="mt-4 flex flex-wrap gap-3">
+                {projects[open].live && (
+                  <a
+                    href={projects[open].live}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/10 px-4 py-2 text-sm font-medium text-white hover:bg-white/20"
+                  >
+                    Live Demo
+                  </a>
+                )}
+                {projects[open].github && (
+                  <a
+                    href={projects[open].github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/10 px-4 py-2 text-sm font-medium text-white hover:bg-white/20"
+                  >
+                    GitHub Repo
+                  </a>
+                )}
+              </div>
               <ul className="mt-4 list-disc pl-5 text-white/70">
                 <li>Stack: {projects[open].stack.join(', ')}</li>
                 <li>Highlights: role-based access, JWT auth, integrations, scalability</li>

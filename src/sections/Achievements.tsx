@@ -5,11 +5,11 @@ import { MarqueeChips } from '../components/MarqueeChips';
 
 const awards = [
   {
-    title: 'SIH Pre‑Qualifiers',
-    highlight: 'Top 85 / 300+ teams',
-    detail: 'Advanced to top ranks with a robust, AI‑forward product approach and clean engineering.',
-    icon: Trophy,
-    image: '/sih.jpg',
+    title: 'Leadership',
+    highlight: 'Club Coordinator, Web Development Club',
+    detail: 'Led initiatives for web development club under Galgotias Tech Council: mentoring, reviews, and shipping real projects.',
+    icon: Award,
+    image: '/1.jpg',
   },
   {
     title: 'WebWars Hackathon',
@@ -19,18 +19,32 @@ const awards = [
     image: '/webwars.png',
   },
   {
-    title: 'Leadership',
-    highlight: 'Club Coordinator, Web Development Club',
-    detail: 'Led initiatives for web development club under Galgotias Tech Council: mentoring, reviews, and shipping real projects.',
-    icon: Award,
-    image: '/1.jpg',
-  },
-  {
     title: 'Tech Team Lead',
     highlight: 'Galgotias Tech Conclave 2025',
     detail: 'Led the tech team for Galgotias Tech Conclave 2025, managing website, registrations, and event tech.',
     icon: Crown,
     image: '/techconclave.png',
+  },
+  {
+    title: 'Galgotias Tech Council',
+    highlight: "Built Tech Council's website",
+    detail: 'Developed and maintained the official website for Galgotias Tech Council, enhancing online presence and user engagement.',
+    icon: Award,
+    image: '/gtcw.png',
+  },
+  {
+    title: 'SIH Pre‑Qualifiers',
+    highlight: 'Top 85 / 300+ teams',
+    detail: 'Advanced to top ranks with a robust, AI‑forward product approach and clean engineering.',
+    icon: Trophy,
+    image: '/sih.jpg',
+  },
+  {
+    title: 'NASA Space Apps',
+    highlight: 'Nasa Space Apps Challenge 2024',
+    detail: 'Participated in NASA Space Apps Challenge 2024, contributing to innovative solutions for global challenges.',
+    icon: Award,
+    image: '/nasa.png',
   }
 ];
 
@@ -63,7 +77,7 @@ export const Achievements: React.FC = () => {
                 Main highlight of my portfolio
               </div>
               <h3 className="mt-3 text-3xl font-semibold leading-tight md:text-4xl">
-                Building, shipping, and winning — with premium UX and solid engineering
+                Building, shipping, and winning with premium UX and solid engineering
               </h3>
               <p className="mt-2 max-w-2xl text-white/70">
                 From hackathons to leadership — here are the moments that matter. Crisp delivery, clean code,
@@ -85,17 +99,17 @@ export const Achievements: React.FC = () => {
             <div className="grid grid-cols-2 gap-3 md:grid-cols-1">
               <div className="rounded-xl border border-white/10 bg-white/5 p-4">
                 <div className="flex items-center gap-2 text-2xl font-semibold">
-                  <span className="text-amber-300">85</span>
-                  <span className="text-white/60 text-base">/ 300+</span>
+                  <span className="text-amber-300">Leaded 100+ </span>
+                  <span className="text-white/60 text-base">Members</span>
                 </div>
-                <p className="mt-1 text-xs text-white/60">SIH pre-qualifier rank</p>
+                <p className="mt-1 text-xs text-white/60">Web Development Club, GTC</p>
               </div>
               <div className="rounded-xl border border-white/10 bg-white/5 p-4">
                 <div className="flex items-center gap-2 text-2xl font-semibold">
                   <span className="text-emerald-300">2nd</span>
                   <span className="text-white/60 text-base">place</span>
                 </div>
-                <p className="mt-1 text-xs text-white/60">WebWars Hackathon</p>
+                <p className="mt-1 text-xs text-white/60">WebWars 2025, IEEE Galgotias University</p>
               </div>
             </div>
           </div>
@@ -108,7 +122,7 @@ export const Achievements: React.FC = () => {
               <div className="relative">
                 <img src={a.image} alt={a.title} className="h-40 w-full object-cover transition will-change-transform duration-500" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
-                <div className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-3 py-1 text-xs backdrop-blur">
+                <div className="absolute right-4 top-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-3 py-1 text-xs backdrop-blur">
                   <a.icon className="h-4 w-4 text-amber-300" />
                   <span className="text-white/80">{a.title}</span>
                 </div>

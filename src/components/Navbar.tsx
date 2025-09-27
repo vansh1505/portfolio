@@ -1,6 +1,5 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link as ScrollLink } from './ScrollLink';
-import { ScrollProgress } from './ScrollProgress';
 import { SectionId } from '../lib/utils';
 import { motion } from 'framer-motion';
 import {
@@ -13,6 +12,7 @@ import {
   Trophy,
   Target,
   Mail,
+  MoreHorizontal,
 } from 'lucide-react';
 
 const links: { id: SectionId; label: string; Icon: React.ComponentType<{ className?: string }> }[] = [
@@ -30,6 +30,7 @@ const links: { id: SectionId; label: string; Icon: React.ComponentType<{ classNa
 export const Navbar: React.FC = () => {
   const [active, setActive] = useState<SectionId>('hero');
   const [hover, setHover] = useState<number | null>(null);
+  const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
   const ids = useMemo(() => links.map((l) => l.id), []);
 
   useEffect(() => {
@@ -76,11 +77,10 @@ export const Navbar: React.FC = () => {
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
-      <ScrollProgress />
       {/* Icon dock: top-right horizontal */}
       <div className="container-px relative mx-auto">
         <motion.nav
-          className="pointer-events-auto fixed right-3 top-3 select-none"
+          className="pointer-events-auto fixed right-3 top-3 hidden select-none md:block"
           role="navigation"
           aria-label="Primary"
           initial={{ y: -8, opacity: 0 }}
@@ -140,6 +140,103 @@ export const Navbar: React.FC = () => {
             </ul>
           </motion.div>
         </motion.nav>
+
+        {/* Mobile bottom dock */}
+        <motion.nav
+          className="pointer-events-auto fixed inset-x-0 bottom-3 z-50 mx-auto w-[min(92vw,720px)] md:hidden"
+          role="navigation"
+          aria-label="Primary mobile"
+          initial={{ y: 8, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.35, ease: 'easeOut' }}
+        >
+          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 px-2 py-1.5 pb-[calc(env(safe-area-inset-bottom)+0.25rem)] backdrop-blur-xl">
+            <ul className="grid grid-cols-5 items-stretch gap-1.5 px-1">
+              {(() => {
+                const importantIds: SectionId[] = ['hero', 'skills', 'projects', 'contact'];
+                const important = links.filter((l) => importantIds.includes(l.id));
+                return important.map(({ id, label, Icon }) => {
+                  const isActive = id === active;
+                  return (
+                    <li key={id}>
+                      <ScrollLink
+                        to={id}
+                        className={
+                          'flex flex-col items-center justify-center rounded-xl px-2 py-2 text-[11px] transition ' +
+                          (isActive
+                            ? 'border border-white/15 bg-white/10 text-white'
+                            : 'border border-transparent text-white/80 hover:bg-white/5 hover:text-white')
+                        }
+                        aria-label={label}
+                        aria-current={isActive ? 'page' : undefined}
+                      >
+                        <Icon className="h-5 w-5" />
+                        <span className="mt-0.5 truncate text-[10px] leading-3">{label}</span>
+                        {isActive && (
+                          <span
+                            className="mt-1 h-1.5 w-1.5 rounded-full bg-emerald-300 shadow-[0_0_8px_rgba(52,211,153,0.8)]"
+                            aria-hidden="true"
+                          />
+                        )}
+                      </ScrollLink>
+                    </li>
+                  );
+                });
+              })()}
+              <li>
+                <button
+                  type="button"
+                  onClick={() => setMobileMoreOpen((v) => !v)}
+                  className="flex w-full flex-col items-center justify-center rounded-xl border border-white/10 bg-white/5 px-2 py-2 text-[11px] text-white/90 transition hover:bg-white/10"
+                  aria-haspopup="dialog"
+                  aria-expanded={mobileMoreOpen}
+                  aria-controls="mobile-more-menu"
+                >
+                  <MoreHorizontal className="h-5 w-5" />
+                  <span className="mt-0.5 text-[10px] leading-3">More</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </motion.nav>
+
+        {/* Mobile 'More' popover */}
+        {mobileMoreOpen && (
+          <div className="pointer-events-auto fixed inset-0 z-[60] md:hidden" role="dialog" aria-modal="true" id="mobile-more-menu">
+            <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={() => setMobileMoreOpen(false)} />
+            <motion.div
+              initial={{ y: -12, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.25, ease: 'easeOut' }}
+              className="fixed inset-x-3 top-3 mx-auto max-w-[720px] overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-2 backdrop-blur-xl"
+            >
+              <div className="max-h-[70vh] overflow-auto" data-lenis-prevent>
+                <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                  {links.map(({ id, label, Icon }) => {
+                    const isActive = id === active;
+                    return (
+                      <li key={id} className="min-w-0">
+                        <ScrollLink
+                          to={id}
+                          onClick={() => setMobileMoreOpen(false)}
+                          className={
+                            'flex w-full items-center gap-2 rounded-xl px-3 py-3 text-sm transition min-w-0 ' +
+                            (isActive
+                              ? 'border border-white/15 bg-white/10 text-white'
+                              : 'border border-white/10 bg-white/5 text-white/80 hover:bg-white/8 hover:text-white')
+                          }
+                        >
+                          <Icon className="h-5 w-5 shrink-0" />
+                          <span className="truncate min-w-0 flex-1">{label}</span>
+                        </ScrollLink>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            </motion.div>
+          </div>
+        )}
       </div>
     </header>
   );

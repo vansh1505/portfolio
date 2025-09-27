@@ -14,8 +14,21 @@ import { Spotlight } from './components/Spotlight';
 import { Noise } from './components/Noise';
 import { AnimatedGrid, AnimatedGridStyle } from './components/AnimatedGrid';
 import { GradientMesh } from './components/GradientMesh';
-
+import useDynamicTitle from './lib/IntersectionObserver';
 export const App: React.FC = () => {
+
+    useDynamicTitle([
+    { id: "home", title: "Vansh - Portfolio" },
+    { id: "about", title: "About | Vansh Portfolio" },
+    { id: "roles", title: "Roles | Vansh Portfolio" },
+    { id: "skills", title: "Skills | Vansh Portfolio" },
+    { id: "projects", title: "Projects | Vansh Portfolio" },
+    { id: "education", title: "Education | Vansh Portfolio" },
+    { id: "achievements", title: "Achievements | Vansh Portfolio" },
+    { id: "goals", title: "Goals | Vansh Portfolio" },
+    { id: "contact", title: "Contact | Vansh Portfolio" },
+  ]);
+  
     return (
         <div className="relative min-h-screen bg-background">
             <Noise />
@@ -26,7 +39,6 @@ export const App: React.FC = () => {
             <GradientBackground />
             <Navbar />
             <main className="container-px space-y-32 sm:space-y-36 md:space-y-40">
-                
                 <Hero />
                 <About />
                 <RolesTimeline />

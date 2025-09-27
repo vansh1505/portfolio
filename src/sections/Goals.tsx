@@ -42,20 +42,20 @@ export const Goals: React.FC = () => {
           <div className="absolute -top-16 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-gradient-to-tr from-emerald-400/20 via-cyan-400/20 to-purple-400/10 blur-3xl" />
         </div>
 
-        <div className="flex items-center gap-3">
-          <div>
-            <h2 className="text-2xl font-semibold tracking-tight">Goals</h2>
-            <p className="text-sm text-white/60">What I’m building towards</p>
-          </div>
+        <div className="flex items-center gap-2">
+          <h2 className="text-2xl font-semibold">Goals</h2>
+          <span className="h-px flex-1 bg-gradient-to-r from-white/20 to-transparent" />
         </div>
+            <p className="text-sm text-white/60">What I'm building towards</p>
 
         {/* Quote */}
         <div className="mt-6 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-6">
-          <blockquote className="text-lg italic leading-relaxed text-white/80">
-            “Make it work, make it right, make it fast.”
-          </blockquote>
-          <div className="mt-2 text-sm text-white/50">— Kent Beck</div>
-        </div>
+  <blockquote className="text-lg italic leading-relaxed text-white/80">
+    “Build impactful projects, learn continuously, and create tools that make life easier for others.”
+  </blockquote>
+  <div className="mt-2 text-sm text-white/50">— Vansh Sharma</div>
+</div>
+
 
         {/* Milestones grid */}
         <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-4">

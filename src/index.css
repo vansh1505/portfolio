@@ -10,8 +10,11 @@
     background: theme('colors.primary.500');
     color: white;
   }
-  html, body, #root { height: 100%; }
-  body { @apply bg-background text-white; }
+  /* Use min-height to avoid clamping the scroll container; Lenis adjusts height itself */
+  html, body, #root { min-height: 100%; }
+  html, body { overflow-x: hidden; overscroll-behavior-x: none; }
+  body { overflow-y: auto; }
+  body { background-color: theme('colors.background'); color: theme('colors.white'); }
 }
 
 @layer utilities {
@@ -30,3 +33,10 @@
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #7C3AED, #22D3EE); border-radius: 9999px; }
 ::-webkit-scrollbar-track { background: transparent; }
+
+/* Lenis recommended helpers */
+html.lenis, html.lenis body { height: auto; }
+.lenis-smooth { scroll-behavior: auto; }
+.lenis-stopped { overflow: hidden; }
+/* Allow nested scroll areas inside modals/menus */
+[data-lenis-prevent] { overscroll-behavior: contain; }

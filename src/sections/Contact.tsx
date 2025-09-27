@@ -23,7 +23,7 @@ export const Contact: React.FC = () => {
             <div className="p-6 md:p-8">
               <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/70">
                 <MessageSquare className="h-3.5 w-3.5" />
-                Let’s build something — personal portfolio
+                Let's build something
               </div>
               <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">Let’s talk</h2>
               <p className="mt-2 max-w-xl text-white/70">

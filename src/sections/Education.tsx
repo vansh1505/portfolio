@@ -11,8 +11,8 @@ type Edu = {
 
 const education: Edu[] = [
   {
-    title: 'Bachelor of Technology — Computer Science & Engineering',
-    org: 'Galgotias University',
+    title: 'Bachelor of Technology in Computer Science & Engineering',
+    org: 'Galgotias University, Greater Noida',
     logo: '/gu.png',
     period: '2023 — Present',
     details: 'Core CS + AI/ML focus, projects in full-stack, AI tooling, and product engineering.',
