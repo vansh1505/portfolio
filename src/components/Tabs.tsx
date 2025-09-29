@@ -12,8 +12,13 @@ type Props = {
 
 export const Tabs: React.FC<Props> = ({ tabs, value, onChange, className }) => {
   return (
-    <div className={(className ?? '') + ' rounded-xl border border-white/10 bg-white/5 p-1'}>
-      <div className="relative grid" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0,1fr))` }}>
+  <div className={(className ?? '') + ' rounded-xl border border-white/10 bg-white/5 p-1 overflow-x-auto snap-x snap-mandatory'}>
+      <div
+        className="relative flex gap-1 md:grid"
+        style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0,1fr))` }}
+        role="tablist"
+        aria-label="Skills categories"
+      >
         {tabs.map((t) => {
           const active = t.key === value;
           return (
@@ -21,9 +26,12 @@ export const Tabs: React.FC<Props> = ({ tabs, value, onChange, className }) => {
               key={t.key}
               onClick={() => onChange(t.key)}
               className={
-                'relative z-10 rounded-lg px-3 py-2 text-sm transition ' +
+                'relative z-10 rounded-lg px-3 py-2 text-sm transition whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 snap-start ' +
                 (active ? 'text-white' : 'text-white/60 hover:text-white')
               }
+              role="tab"
+              aria-selected={active}
+              aria-controls={`panel-${t.key}`}
             >
               {t.label}
               {active && (

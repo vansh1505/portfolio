@@ -13,6 +13,7 @@ import {
   Target,
   Mail,
   MoreHorizontal,
+  Activity,
 } from 'lucide-react';
 
 const links: { id: SectionId; label: string; Icon: React.ComponentType<{ className?: string }> }[] = [
@@ -21,6 +22,7 @@ const links: { id: SectionId; label: string; Icon: React.ComponentType<{ classNa
   { id: 'roles', label: 'Roles', Icon: Briefcase },
   { id: 'skills', label: 'Skills', Icon: Wrench },
   { id: 'projects', label: 'Projects', Icon: FolderKanban },
+  { id: 'stats', label: 'Stats', Icon: Activity },
   { id: 'education', label: 'Education', Icon: GraduationCap },
   { id: 'achievements', label: 'Achievements', Icon: Trophy },
   { id: 'goals', label: 'Goals', Icon: Target },

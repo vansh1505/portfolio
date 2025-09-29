@@ -15,6 +15,7 @@ import { Noise } from './components/Noise';
 import { AnimatedGrid, AnimatedGridStyle } from './components/AnimatedGrid';
 import { GradientMesh } from './components/GradientMesh';
 import useDynamicTitle from './lib/IntersectionObserver';
+import Stats from './sections/Stats';
 export const App: React.FC = () => {
 
     useDynamicTitle([
@@ -23,6 +24,7 @@ export const App: React.FC = () => {
     { id: "roles", title: "Roles | Vansh Portfolio" },
     { id: "skills", title: "Skills | Vansh Portfolio" },
     { id: "projects", title: "Projects | Vansh Portfolio" },
+    { id: "stats", title: "Stats | Vansh Portfolio" },
     { id: "education", title: "Education | Vansh Portfolio" },
     { id: "achievements", title: "Achievements | Vansh Portfolio" },
     { id: "goals", title: "Goals | Vansh Portfolio" },
@@ -44,6 +46,7 @@ export const App: React.FC = () => {
                 <RolesTimeline />
                 <Skills />
                 <Projects />
+                <Stats />
                 <Education />
                 <Achievements />
                 <Goals />

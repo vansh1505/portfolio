@@ -1,5 +1,5 @@
 import React from 'react';
-import { CalendarDays, Trophy, Shield, UsersRound, Sparkles } from 'lucide-react';
+import { CalendarDays, Trophy, Users, Calendar, Presentation, Code, Bot } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 type Role = {
@@ -13,29 +13,43 @@ type Role = {
 const roles: Role[] = [
   {
     title: 'Coordinator — Web Development Club, Tech Council',
-    time: '2024-2025',
-    description: 'Lead initiatives, mentor peers, ship events and workshops that uplevel the ecosystem.',
+    time: 'July 2024 - June 2025',
+    description: 'Led initiatives, mentored peers, and organized events and workshops to upskill the tech community.',
     tags: ['Leadership', 'Mentorship', 'Community'],
-    icon: <UsersRound className="h-4 w-4" />,
+    icon: <Users className="h-4 w-4" />,
   },
   {
-    title: 'UniPlace',
-    time: 'May 2024 - Present',
-    description: 'Building and shipping UniPlace platform.',
-    tags: ['AI', 'LLM', 'Full-Stack'],
-    icon: <Sparkles className="h-4 w-4" />,
+    title: 'Tech Team Lead — Galgotias University Tech Conclave 2025',
+    time: 'December 2024 - March 2025',
+    description: 'Led the tech team for the annual technical fest, managing website, registrations, and all event technology.',
+    tags: ['Leadership', 'Event Management', 'Technical Coordination'],
+    icon: <Calendar className="h-4 w-4" />,
+  },
+  {
+    title: 'Tech Exhibition Lead — Web Development Club, GTC',
+    time: 'November 2024',
+    description: 'Led the club desk at the Tech Exhibition, pitching projects to delegates from NTU and coordinating the team.',
+    tags: ['Leadership', 'Innovation', 'Event Management', 'Technical Demonstration'],
+    icon: <Presentation className="h-4 w-4" />,
+  },
+  {
+    title: 'Founder & Full-Stack Developer — UniPlace',
+    time: 'July 2025 - Present',
+    description: 'Built UniPlace, a campus placement management SaaS platform, enabling ERP data sync, eligibility filtering, resume uploads, applications tracking, and company shortlisting for end-to-end placement automation.',
+    tags: ['Full-Stack Development', 'SaaS', 'Automation'],
+    icon: <Code className="h-4 w-4" />,
   },
   {
     title: 'Smart India Hackathon 2024 Prequalifiers — MuseumMate',
-    time: 'Sept 2024',
-    description: 'AI-assisted trip planning and museum exploration chatbot with robust API integrations.',
+    time: 'September 2024',
+    description: 'Developed AI-powered trip planning and museum exploration chatbot with robust API integrations.',
     tags: ['AI', 'Integrations'],
-    icon: <Shield className="h-4 w-4" />,
+    icon: <Bot className="h-4 w-4" />,
   },
   {
     title: 'WebWars Hackathon — 2nd Place (ICCSAI 2025)',
-    time: 'July 2025',
-    description: 'Shipped a performant conference website with clean UX and high accessibility.',
+    time: 'March 2025',
+    description: 'Delivered a high-performance conference website with clean UX and accessibility-first design.',
     tags: ['Performance', 'Accessibility'],
     icon: <Trophy className="h-4 w-4" />,
   },
@@ -78,8 +92,6 @@ export const RolesTimeline: React.FC = () => {
               >
                 <div className={`relative rounded-2xl p-[1px] bg-gradient-to-br from-primary/40 via-white/10 to-accent/40`}
                 >
-                  {/* marker */}
-                  <span className={`absolute top-6 hidden h-3 w-3 rounded-full bg-gradient-to-tr from-primary-500 to-accent shadow-glow md:block ${markerPos}`} />
                   <div className="rounded-2xl bg-[#0F0F14] p-5">
                     <div className="flex items-center justify-between text-xs text-white/60">
                       <span className="inline-flex items-center gap-2">

@@ -1,7 +1,9 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import { ProjectCard } from '../components/ProjectCard';
 import { CaseStudyModal } from '../components/CaseStudyModal';
 import { TiltCard } from '../components/TiltCard';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 const projects = [
   {
@@ -90,10 +92,54 @@ const projects = [
 export const Projects: React.FC = () => {
   const [open, setOpen] = useState<null | number>(null);
   const [filter, setFilter] = useState<'All' | 'SaaS' | 'AI' | 'Website' | 'Hackathon'>('All');
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   const filtered = useMemo(() => {
     return filter === 'All' ? projects : projects.filter((p) => p.type === filter);
   }, [filter]);
+
+  // Update arrow enablement and progress on scroll/resize/content changes
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    const update = () => {
+      const max = el.scrollWidth - el.clientWidth;
+      const x = el.scrollLeft;
+      setCanScrollLeft(x > 2);
+      setCanScrollRight(x < max - 2);
+      setProgress(max > 0 ? Math.min(1, Math.max(0, x / max)) : 0);
+    };
+    update();
+    el.addEventListener('scroll', update, { passive: true });
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => {
+      el.removeEventListener('scroll', update as any);
+      ro.disconnect();
+    };
+  }, [filtered.length]);
+
+  const scrollByCard = (dir: -1 | 1) => {
+    const el = trackRef.current;
+    if (!el) return;
+    // Find the first card width
+    const first = el.querySelector('[data-card]') as HTMLElement | null;
+    const cardWidth = first ? first.offsetWidth + 24 /* gap */ : el.clientWidth * 0.8;
+    el.scrollBy({ left: dir * cardWidth, behavior: 'smooth' });
+  };
+
+  // Make vertical two-finger scroll move the row horizontally for better UX
+  const onWheel = (e: React.WheelEvent) => {
+    const el = trackRef.current;
+    if (!el) return;
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      e.preventDefault();
+      el.scrollBy({ left: e.deltaY, behavior: 'smooth' });
+    }
+  };
   return (
     <section id="projects" className="scroll-mt-24">
       <div className="mx-auto max-w-6xl">
@@ -119,13 +165,55 @@ export const Projects: React.FC = () => {
           ))}
         </div>
 
-        {/* Grid with tilt cards */}
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
-          {filtered.map((p, idx) => (
-            <TiltCard key={p.title} className="cursor-pointer" intensity={10} onClick={() => setOpen(projects.indexOf(p))}>
-              <ProjectCard {...p} />
-            </TiltCard>
-          ))}
+        {/* Horizontal slider */}
+        <div className="mt-6 relative">
+          {/* Edge masks for classy fade */}
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-background to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-background to-transparent" />
+
+          {/* Track */}
+          <div
+            ref={trackRef}
+            onWheel={onWheel}
+            data-lenis-prevent
+            className="relative -mx-3 flex snap-x snap-mandatory items-stretch gap-6 overflow-x-auto px-3 pb-2 scrollbar-hide"
+          >
+            {filtered.map((p) => (
+              <div key={p.title} className="snap-start" data-card>
+                <TiltCard
+                  className="cursor-pointer"
+                  intensity={10}
+                  onClick={() => setOpen(projects.indexOf(p))}
+                >
+                  <div className="w-[82vw] max-w-sm sm:w-[420px]">
+                    <ProjectCard {...p} />
+                  </div>
+                </TiltCard>
+              </div>
+            ))}
+          </div>
+
+          {/* Controls */}
+          <div className="pointer-events-none absolute inset-y-0 left-0 right-0 flex items-center justify-between">
+            <button
+              type="button"
+              onClick={() => scrollByCard(-1)}
+              disabled={!canScrollLeft}
+              className="pointer-events-auto ml-1 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/80 backdrop-blur transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
+              aria-label="Previous"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollByCard(1)}
+              disabled={!canScrollRight}
+              className="pointer-events-auto mr-1 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/80 backdrop-blur transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
+              aria-label="Next"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+          </div>
         </div>
       </div>
       <CaseStudyModal
@@ -136,9 +224,7 @@ export const Projects: React.FC = () => {
           open !== null ? (
             <div>
               <p>
-                {projects[open].description} This case study covers problem framing, system design,
-                key decisions, and measurable outcomes. Ask me about auth strategy, API patterns,
-                and deployment on Vercel/Render.
+                {projects[open].description}
               </p>
               {/* Action buttons */}
               <div className="mt-4 flex flex-wrap gap-3">

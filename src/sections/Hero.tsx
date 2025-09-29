@@ -2,7 +2,6 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { Link as ScrollLink } from '../components/ScrollLink';
-import { Aurora } from '../components/Aurora';
 import { MarqueeChips } from '../components/MarqueeChips';
 import { ShimmerButton } from '../components/ShimmerButton';
 
@@ -12,7 +11,6 @@ export const Hero: React.FC = () => {
     <section id="hero" className="relative z-0 pt-20 md:pt-28">
         {/* Fixed, subtle background image with bottom fade */}
           <div className="absolute h-full w-full bg-[url('/hero.jpeg')] bg-cover bg-center bg-fixed opacity-10" />
-      {/* <Aurora /> */}
       <div className="relative z-10 mx-auto max-w-3xl text-center">
         <motion.p
           initial={{ opacity: 0, y: 8 }}

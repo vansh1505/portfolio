@@ -10,6 +10,7 @@ export type SectionId =
   | 'about'
   | 'roles'
   | 'skills'
+  | 'stats'
   | 'projects'
   | 'education'
   | 'achievements'

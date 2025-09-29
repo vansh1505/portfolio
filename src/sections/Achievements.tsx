@@ -50,8 +50,8 @@ const awards = [
 
 export const Achievements: React.FC = () => {
   return (
-    <section id="achievements" className="scroll-mt-24">
-      <div className="relative mx-auto max-w-6xl">
+    <section id="achievements" className="scroll-mt-24 pb-24 sm:pb-12">
+      <div className="relative mx-auto max-w-6xl px-3 sm:px-4">
         {/* Spotlight backdrop */}
         <div className="pointer-events-none absolute inset-0 -z-10 opacity-40 [mask-image:radial-gradient(50%_50%_at_50%_50%,black,transparent)]">
           <div className="absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-gradient-to-tr from-emerald-400/30 via-cyan-400/20 to-purple-400/20 blur-3xl" />
@@ -70,20 +70,20 @@ export const Achievements: React.FC = () => {
 
         {/* Hero ribbon */}
         <div className="mt-5 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-white/5 to-white/[0.03]">
-          <div className="relative grid items-center gap-6 p-6 md:grid-cols-3 md:p-8">
-            <div className="md:col-span-2">
+          <div className="relative grid items-center gap-5 p-4 sm:p-6 md:grid-cols-3 md:p-8">
+            <div className="min-w-0 md:col-span-2">
               <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/70">
                 <Trophy className="h-3.5 w-3.5 text-amber-300" />
                 Main highlight of my portfolio
               </div>
-              <h3 className="mt-3 text-3xl font-semibold leading-tight md:text-4xl">
+              <h3 className="mt-3 text-2xl font-semibold leading-tight sm:text-3xl md:text-4xl">
                 Building, shipping, and winning with premium UX and solid engineering
               </h3>
               <p className="mt-2 max-w-2xl text-white/70">
                 From hackathons to leadership — here are the moments that matter. Crisp delivery, clean code,
                 and an eye for product.
               </p>
-              <div className="mt-4">
+              <div className="mt-4 overflow-hidden">
                 <MarqueeChips
                   items={[
                     'SIH Top 85',
@@ -96,10 +96,10 @@ export const Achievements: React.FC = () => {
                 />
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-1">
+            <div className="grid min-w-0 grid-cols-2 gap-3 md:grid-cols-1">
               <div className="rounded-xl border border-white/10 bg-white/5 p-4">
                 <div className="flex items-center gap-2 text-2xl font-semibold">
-                  <span className="text-amber-300">Leaded 100+ </span>
+                  <span className="text-amber-300">Led 100+ </span>
                   <span className="text-white/60 text-base">Members</span>
                 </div>
                 <p className="mt-1 text-xs text-white/60">Web Development Club, GTC</p>
@@ -116,11 +116,11 @@ export const Achievements: React.FC = () => {
         </div>
 
         {/* Awards grid */}
-        <div className="mt-6 grid gap-6 md:grid-cols-3">
+        <div className="mt-6 grid gap-4 sm:gap-6 sm:grid-cols-2 md:grid-cols-3">
           {awards.map((a) => (
             <TiltCard key={a.title} intensity={12} className="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04]">
               <div className="relative">
-                <img src={a.image} alt={a.title} className="h-40 w-full object-cover transition will-change-transform duration-500" />
+                <img src={a.image} alt={a.title} loading="lazy" decoding="async" className="w-full aspect-[16/9] object-cover transition will-change-transform duration-500" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
                 <div className="absolute right-4 top-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-3 py-1 text-xs backdrop-blur">
                   <a.icon className="h-4 w-4 text-amber-300" />
