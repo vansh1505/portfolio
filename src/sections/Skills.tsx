@@ -8,7 +8,7 @@ const skills = {
   backend: ['Node.js', 'Express', 'MySQL', 'MongoDB', 'Json Web Token', 'OAuth', 'Socket.io'],
   tools: ['Git', 'GitHub', 'Vercel', 'Firebase', 'Hardhat', 'Solidity', 'Postman', 'Google Cloud', 'Expo', 'Amazon Web Services'],
   languages: ['Java', 'Python', 'JavaScript', 'Bash', 'TypeScript'],
-} as const;
+};
 
 type Status = 'Core' | 'Used' | 'Exploring';
 
@@ -94,51 +94,13 @@ export const Skills: React.FC = () => {
     { key: 'languages', label: 'Languages' },
   ];
 
-  const normalize = (s: string): string => {
-    switch (s) {
-      case 'TailwindCSS': return 'Tailwind CSS';
-      case 'HTML5': return 'HTML';
-      case 'CSS3': return 'CSS';
-      case 'Node.js': return 'Nodejs';
-      case 'Express': return 'Expressjs';
-      default: return s;
-    }
-  };
-
-  const iconPathFor = (s: string): { url: string; alt: string; fallback?: string } => {
-    // Special cases first
-    if (s === 'Amazon Web Services') return { url: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg', alt: 'AWS' };
-    if (s === 'Json Web Token') return { url: 'https://www.jwt.io/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fjwt-flower.f20616b0.png&w=3840&q=75', alt: 'JWT' };
-    if (s === 'React Native') return { url: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg', alt: 'React Native' };
-    // Common names that differ from devicon folder names
-    const folderMap: Record<string, string> = {
-      'TailwindCSS': 'tailwindcss',
-      'Next.js': 'nextjs',
-      'Node.js': 'nodejs',
-      'Socket.io': 'socketio',
-      'Google Cloud': 'googlecloud',
-      'TypeScript': 'typescript',
-      'JavaScript': 'javascript',
-      'HTML5': 'html5',
-      'CSS3': 'css3',
-      'MySQL': 'mysql',
-      'MongoDB': 'mongodb',
-      'Express': 'express',
-      'GitHub': 'github',
-    };
-    const folder = folderMap[s] || s.toLowerCase().replace(/\s+/g, '').replace(/[^a-z0-9]/g, '');
-    // Prefer original, fallback to plain
-    const base = `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${folder}/${folder}`;
-    return { url: `${base}-original.svg`, alt: s, fallback: `${base}-plain.svg` };
-  };
-
   const counts = useMemo(() => {
     const list = skills[tab];
     let core = 0,
       used = 0,
       exploring = 0;
     list.forEach((s) => {
-      const st = status[normalize(s)] || 'Core';
+      const st = status[s] || 'Core';
       if (st === 'Core') core += 1;
       else if (st === 'Used') used += 1;
       else exploring += 1;
@@ -148,18 +110,18 @@ export const Skills: React.FC = () => {
 
   return (
     <section id="skills" className="scroll-mt-24">
-      <div className="mx-auto max-w-6xl px-3 sm:px-4">
+      <div className="mx-auto max-w-6xl">
         <div className="flex items-center gap-2">
           <h2 className="text-2xl font-semibold">Skills</h2>
           <span className="h-px flex-1 bg-gradient-to-r from-white/20 to-transparent" />
         </div>
 
-  <div className="mt-6 grid gap-4 sm:gap-6 md:grid-cols-2">
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
           {/* Pillars card */}
           <div className="relative rounded-2xl p-[1px] bg-gradient-to-br from-primary/40 via-white/10 to-accent/40">
             <div className="rounded-2xl bg-[#0F0F14] p-6">
               <p className="text-white/70">What I optimize for</p>
-              <div className="mt-4 grid gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 {pillars.map((p, i) => (
                   <motion.div
                     key={p.title}
@@ -197,7 +159,7 @@ export const Skills: React.FC = () => {
               <span className="ml-auto text-xs text-white/50">Total {counts.total}</span>
             </div>
 
-            <div className="mt-4 grid gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" role="list">
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
               {skills[tab].map((s, i) => (
                 <motion.div
                   key={s}
@@ -207,29 +169,26 @@ export const Skills: React.FC = () => {
                   transition={{ duration: 0.3, delay: i * 0.02 }}
                   whileHover={{ y: -2 }}
                   className="group relative overflow-hidden rounded-xl border border-white/10 bg-white/5 p-4 transition hover:border-primary/40"
-                  role="listitem"
                 >
                   <div className="absolute inset-0 -z-10 bg-gradient-to-tr from-primary/10 via-transparent to-accent/10 opacity-0 blur-2xl transition group-hover:opacity-100" />
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                        <div className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 bg-white/10 p-1 text-xs font-semibold text-white/80">
-                          {(() => {
-                            const { url, alt, fallback } = iconPathFor(s);
-                            return (
-                              <img
-                                src={url}
-                                alt={`${alt} icon`}
-                                loading="lazy"
-                                decoding="async"
-                                onError={(e) => { if (fallback) (e.currentTarget as HTMLImageElement).src = fallback; }}
-                              />
-                            );
-                          })()}
+                        <div className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 bg-white/5 text-xs font-semibold text-white/80 p-1">
+                        <img
+                          src={
+                          s === 'Amazon Web Services'
+                            ? `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${s.toLowerCase().replace(/ /g, '')}/${s.toLowerCase().replace(/ /g, '')}-original-wordmark.svg`
+                            : s === 'Json Web Token'
+                            ? 'https://www.jwt.io/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fjwt-flower.f20616b0.png&w=3840&q=75'
+                            : `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${s.toLowerCase().replace(/ /g, '').replace(/[^a-z0-9]/g, '')}/${s.toLowerCase().replace(/ /g, '').replace(/[^a-z0-9]/g, '')}-original.svg`
+                          }
+                          className=""
+                        />
                         </div>
-                      <p className="font-medium text-white/90 truncate">{s}</p>
+                      <p className="font-medium text-white/90">{s}</p>
                     </div>
-                    <span className={`rounded-full border px-2 py-0.5 text-[10px] ${statusStyle[status[normalize(s)] || 'Core']}`}>
-                      {status[normalize(s)] || 'Core'}
+                    <span className={`rounded-full border px-2 py-0.5 text-[10px] ${statusStyle[status[s] || 'Core']}`}>
+                      {status[s] || 'Core'}
                     </span>
                   </div>
                 </motion.div>

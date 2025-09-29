@@ -82,7 +82,7 @@ async function fetchGitHub(username: string): Promise<GitHubStats> {
     }
     const langEntries = Array.from(langMap.entries()).sort((a, b) => b[1] - a[1]);
     const totalBytes = langEntries.reduce((a, [, c]) => a + c, 0) || 1;
-    const topLanguages = langEntries.slice(0, 6).map(([lang, bytes]) => ({ lang, bytes, pct: (bytes / totalBytes) * 100 }));
+    const topLanguages = langEntries.slice(0, 6).map(([lang, bytes]) => ({ lang, bytes, pct: Math.round((bytes / totalBytes) * 100) }));
 
     // Approximate contributions from recent PushEvents
     const recentPushes = events
